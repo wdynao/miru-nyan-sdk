@@ -2,22 +2,31 @@
 
 VRChatワールド向けリアルタイム人流分析SDK
 
+[![VCCに追加](https://img.shields.io/badge/VCC-Add%20Repository-green?logo=unity)](vcc://vpm/addRepo?url=https://wdynao.github.io/miru-nyan-sdk/Website/index.json)
+[![GitHub Release](https://img.shields.io/github/v/release/wdynao/miru-nyan-sdk)](https://github.com/wdynao/miru-nyan-sdk/releases)
+
 ## インストール
 
 ### VCC (VRChat Creator Companion) 経由
+
+**ワンクリックで追加:**
+
+[![VCCに追加](https://img.shields.io/badge/VCC-Add%20Repository-green?style=for-the-badge&logo=unity)](vcc://vpm/addRepo?url=https://wdynao.github.io/miru-nyan-sdk/Website/index.json)
+
+**または手動で:**
 
 1. VCCを開く
 2. Settings → Packages → Add Repository
 3. 以下のURLを追加:
    ```
-   https://your-org.github.io/miru-nyan-sdk/index.json
+   https://wdynao.github.io/miru-nyan-sdk/Website/index.json
    ```
 4. プロジェクトに `MiruNyan SDK` を追加
 
 ### 手動インストール
 
-1. [Releases](https://github.com/your-org/miru-nyan-sdk/releases) から最新版をダウンロード
-2. `.unitypackage` をプロジェクトにインポート
+1. [Releases](https://github.com/wdynao/miru-nyan-sdk/releases) から最新版をダウンロード
+2. zipを解凍してプロジェクトにインポート
 
 ## 使い方
 

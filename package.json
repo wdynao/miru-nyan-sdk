@@ -4,9 +4,9 @@
   "displayName": "MiruNyan SDK",
   "description": "VRChatワールド向けリアルタイム人流分析SDK",
   "unity": "2022.3",
-  "documentationUrl": "https://github.com/your-org/miru-nyan-sdk#readme",
-  "changelogUrl": "https://github.com/your-org/miru-nyan-sdk/releases",
-  "licensesUrl": "https://github.com/your-org/miru-nyan-sdk/blob/main/LICENSE",
+  "documentationUrl": "https://github.com/wdynao/miru-nyan-sdk#readme",
+  "changelogUrl": "https://github.com/wdynao/miru-nyan-sdk/releases",
+  "licensesUrl": "https://github.com/wdynao/miru-nyan-sdk/blob/master/LICENSE",
   "keywords": [
     "vrchat",
     "udon",
