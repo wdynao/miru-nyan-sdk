@@ -10,20 +10,20 @@ namespace MiruNyan
     {
         [Header("Tracking Settings")]
         [Tooltip("Position change threshold in meters")]
-        public float positionThreshold = 0.05f;
+        public float positionThreshold = 0.01f;
 
         [Tooltip("Body rotation change threshold in degrees")]
-        public float rotationThreshold = 3f;
+        public float rotationThreshold = 1f;
 
         [Tooltip("Head rotation change threshold in degrees")]
-        public float headRotationThreshold = 5f;
+        public float headRotationThreshold = 1f;
 
         [Tooltip("Tracking interval in seconds")]
         [Range(0.1f, 2.0f)]
         public float trackingInterval = 0.5f;
 
         [Tooltip("Maximum players to track")]
-        public int maxPlayers = 100;
+        public int maxPlayers = 256;
 
         [Header("Privacy Settings")]
         [Tooltip("Include player display names in output")]

@@ -29,11 +29,11 @@ VRChatワールド向けリアルタイム人流分析SDK
 
 | 項目 | デフォルト | 説明 |
 |------|-----------|------|
-| Position Threshold | 0.05m | 位置変化の閾値 |
-| Rotation Threshold | 3° | 体の向き変化の閾値 |
-| Head Rotation Threshold | 5° | 頭の向き変化の閾値 |
+| Position Threshold | 0.01m | 位置変化の閾値 |
+| Rotation Threshold | 1° | 体の向き変化の閾値 |
+| Head Rotation Threshold | 1° | 頭の向き変化の閾値 |
 | Tracking Interval | 0.5s | 計測間隔 |
-| Max Players | 100 | 最大追跡人数 |
+| Max Players | 256 | 最大追跡人数 |
 | Include Display Names | true | 表示名を含めるか |
 | Debug Mode | false | デバッグログ出力 |
 
