@@ -1,0 +1,106 @@
+name: Build VPM Release
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+
+      - name: Update package.json version
+        run: |
+          jq '.version = "${{ steps.version.outputs.version }}"' package.json > tmp.json
+          mv tmp.json package.json
+
+      - name: Create package zip
+        run: |
+          zip -r "com.mirunyan.sdk-${{ steps.version.outputs.version }}.zip" \
+            package.json \
+            LICENSE \
+            README.md \
+            Runtime \
+            Editor \
+            -x "*.meta"
+
+      - name: Upload to release
+        uses: softprops/action-gh-release@v1
+        with:
+          files: "com.mirunyan.sdk-${{ steps.version.outputs.version }}.zip"
+
+  update-listing:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Get version from tag
+        id: version
+        run: echo "version=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+
+      - name: Read package.json
+        id: package
+        run: |
+          echo "name=$(jq -r '.name' package.json)" >> $GITHUB_OUTPUT
+          echo "displayName=$(jq -r '.displayName' package.json)" >> $GITHUB_OUTPUT
+          echo "description=$(jq -r '.description' package.json)" >> $GITHUB_OUTPUT
+
+      - name: Create/Update VPM listing
+        run: |
+          mkdir -p Website
+
+          # Create or update index.json
+          cat > Website/index.json << 'EOF'
+          {
+            "name": "MiruNyan Packages",
+            "id": "com.mirunyan.repos",
+            "url": "https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/index.json",
+            "author": "MiruNyan Team",
+            "packages": {
+              "${{ steps.package.outputs.name }}": {
+                "versions": {}
+              }
+            }
+          }
+          EOF
+
+          # Add this version
+          jq --arg ver "${{ steps.version.outputs.version }}" \
+             --arg url "https://github.com/${{ github.repository }}/releases/download/${{ github.ref_name }}/com.mirunyan.sdk-${{ steps.version.outputs.version }}.zip" \
+             --arg name "${{ steps.package.outputs.name }}" \
+             --arg displayName "${{ steps.package.outputs.displayName }}" \
+             --arg description "${{ steps.package.outputs.description }}" \
+             '.packages[$name].versions[$ver] = {
+               "name": $name,
+               "version": $ver,
+               "displayName": $displayName,
+               "description": $description,
+               "url": $url,
+               "vpmDependencies": {
+                 "com.vrchat.worlds": ">=3.5.0"
+               }
+             }' Website/index.json > tmp.json
+          mv tmp.json Website/index.json
+
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add Website/index.json
+          git commit -m "Update VPM listing for ${{ github.ref_name }}" || exit 0
+          git push

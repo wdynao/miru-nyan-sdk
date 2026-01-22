@@ -1,0 +1,22 @@
+{
+  "name": "MiruNyan.Editor",
+  "rootNamespace": "MiruNyan.Editor",
+  "references": [
+    "MiruNyan.Runtime",
+    "VRC.Udon",
+    "VRC.Udon.Serialization.OdinSerializer",
+    "UdonSharp.Runtime",
+    "UdonSharp.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
